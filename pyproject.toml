@@ -1,0 +1,31 @@
+# Project definition: name, Python version and dependencies.
+# Install everything with:  pip install -e ".[dev]"
+
+[project]
+name = "vestibular-elderly-sus"
+version = "0.1.0"
+description = "Hospital admissions for dizziness and vestibular disorders among older adults in Brazil's public health system (SUS)."
+requires-python = ">=3.11"
+dependencies = [
+    "pysus>=2.12",      # downloads DATASUS microdata
+    "pandas>=2.2,<3",   # tables (DataFrames)
+    "pyarrow>=15",      # reads/writes .parquet files
+    "matplotlib>=3.8",  # charts
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",        # automated tests
+    "jupyter>=1.0",     # notebooks for exploration
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
