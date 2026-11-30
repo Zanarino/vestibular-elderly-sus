@@ -8,7 +8,7 @@ Usage (from the project root, with the virtual environment active):
 
 import argparse
 
-from vestibular import analyze, clean, download, plots
+from vestibular import analyze, clean, config, download, plots
 
 
 def main() -> None:
@@ -31,8 +31,20 @@ def main() -> None:
     print("\nAge band × sex\n", analyze.by_age_and_sex(df))
 
     # 4. Charts → reports/figures/
-    plots.admissions_per_year(per_year)
-    plots.admissions_by_diagnosis(per_diagnosis)
+    # Titles state the findings of the RJ 2019–2023 run; revisit them if config.py changes.
+    scope = f"({', '.join(config.STATES)}, {config.YEARS[0]}–{config.YEARS[-1]})"
+    plots.admissions_per_year(per_year, "Fewer than 15 admissions a year in the whole state", scope)
+    plots.admissions_by_diagnosis(per_diagnosis, "Half are coded as unspecific dizziness (R42)", scope)
+
+    # Data quality is measured on one full month (all columns, all admissions)
+    state, year = config.STATES[0], config.YEARS[-1]
+    full = download.download_month(state, year, 1, columns=None)
+    diag_cols = ["DIAG_PRINC", "DIAG_SECUN"] + [f"DIAGSEC{i}" for i in range(1, 10)]
+    plots.diagnosis_fill_rates(
+        analyze.fill_rates(full, diag_cols),
+        "Only the main diagnosis is reliably filled in",
+        f"({state}, January {year})",
+    )
     print("\nCharts saved to reports/figures/")
 
 

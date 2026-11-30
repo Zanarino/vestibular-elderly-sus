@@ -36,21 +36,65 @@ The notebooks tell the story in order; the code in `src/vestibular/` does the wo
 | Access | [PySUS](https://github.com/AlertaDengue/PySUS) |
 | Population | Adults aged 60+ (Brazilian Statute of Older Persons) |
 | Diagnoses | ICD-10 main diagnosis: R42, H81 (incl. H81.0 Ménière's, H81.1 BPPV, H81.2 neuronitis), H82 |
-| Scope | Set in `src/vestibular/config.py` (default: Rio de Janeiro, 2019–2023) |
+| Scope | Rio de Janeiro, 2019–2023 (set in `src/vestibular/config.py`) |
 
 Column meanings: [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md).
 
 ## Findings
 
-_Coming soon — results and charts will be added after the first full run._
+**1. Vestibular disorders almost never reach hospital admission as the main diagnosis.**
+Out of 67,461 SUS admissions in Rio de Janeiro in January 2023, only 5 had a vestibular main
+diagnosis. Over 2019–2023 there were **44 admissions of adults aged 60+** in a state of over
+16 million people: fewer than one a month.
+
+![Fewer than 15 admissions a year in the whole state](reports/figures/admissions_per_year.png)
+
+**2. When they do, the record usually names the symptom, not the cause.**
+Unspecific dizziness (R42) accounts for 52% of admissions. BPPV, the most common vestibular
+disorder in clinical practice, accounts for 18%.
+
+![Half are coded as unspecific dizziness (R42)](reports/figures/admissions_by_diagnosis.png)
+
+**3. Only the main diagnosis field can be trusted.**
+`DIAG_SECUN` holds the placeholder `"0000"` in every row: it *looks* 100% complete but carries
+no information. The nine other secondary-diagnosis fields are filled in 22% of admissions or
+fewer. Dizziness that accompanies other admissions, including falls, is invisible in this data.
+
+![Only the main diagnosis is reliably filled in](reports/figures/diagnosis_fill_rates.png)
+
+| Hypothesis (written before the analysis) | Result |
+| --- | --- |
+| H1 Unspecific codes dominate | ✅ Supported: R42 = 52% |
+| H2 Admission rate rises with age | ❔ Inconclusive: counts only, too few cases |
+| H3 More women than men | ❔ Inconclusive: 20 women vs 24 men |
+| H4 Drop in 2020–2021 (COVID-19) | ❔ Inconclusive: 8 and 4 admissions, then 13 |
+| H5 Short stays, low mortality | ✅ Partly: 1 death in 5 years |
+
+**What this means for practice:** hospital data cannot be used to plan vestibular care.
+Dizziness in older adults is managed, or missed, in primary and outpatient care, where
+vestibular rehabilitation makes a difference. Better coding (a specific diagnosis instead
+of the symptom) and filled-in secondary fields would make these patients visible.
+
+Full analysis: [notebooks/03_analysis.ipynb](notebooks/03_analysis.ipynb).
 
 ## Limitations
 
+- **Very low volume.** 44 admissions in 5 years allow description only: no statistical tests,
+  and differences of a few cases mean nothing.
+- **Main diagnosis only.** Secondary-diagnosis fields are nearly empty (see finding 3),
+  so all figures are a lower bound.
 - **Hospital data only.** Most dizziness is treated in outpatient care or the private sector,
   so this shows the most severe cases, not how common dizziness is.
-- **Main diagnosis only.** Dizziness recorded as a secondary diagnosis is not counted,
-  so figures are a lower bound.
-- **Coding quality.** ICD codes are assigned for billing and may be unspecific (R42 vs. a precise H81 code).
+- **Counts, not rates.** Comparisons by age and sex would need population data (IBGE).
+- **Billing data.** ICD codes are assigned for payment, and the billing month can differ
+  from the admission month (the analysis uses the admission date for seasonality).
+- **One state.** A national run (~1,600 monthly files) is left as future work.
+
+## Next steps
+
+- Run all 27 states and compute rates per 100,000 older adults with IBGE population data.
+- Study **falls** (ICD-10 W00–W19), which do appear in hospital data and are closely linked
+  to vestibular dysfunction in older adults.
 
 ## How to run
 

@@ -46,6 +46,28 @@ def by_age_and_sex(df: pd.DataFrame) -> pd.DataFrame:
     return pd.crosstab(df["age_band"], df["sex"], margins=True, margins_name="Total")
 
 
+def fill_rates(raw: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
+    """How complete is each column? Share of rows with a non-blank value.
+
+    Used on the RAW file (all admissions), because data quality is a property
+    of the source, not of our filtered subset.
+    """
+    text = raw[columns].astype(str).apply(lambda col: col.str.strip())
+    # Missing values show up as blanks, as the text of a missing marker, or as
+    # the placeholder "0000": DIAG_SECUN holds "0000" in every row, so it looks
+    # 100% complete while carrying no information at all.
+    filled = ~text.isin(["", "nan", "None", "<NA>", "0000"])
+    return (
+        (100 * filled.mean())
+        .rename("filled_pct")
+        .to_frame()
+        .round(1)
+    )
+
+
 def by_month(df: pd.DataFrame) -> pd.DataFrame:
     """Is there seasonality? Admissions per calendar month, all years combined."""
-    return df.groupby("month").size().rename("admissions").to_frame()
+    # Use the admission date, not the billing month (MES_CMPT): billing often
+    # happens one or two months after the stay, which would shift any seasonal peak.
+    admission_month = df["admission_date"].dt.month.rename("month")
+    return df.groupby(admission_month).size().rename("admissions").to_frame()

@@ -53,8 +53,9 @@ pytest                                         # tests
 
 ## Roadmap
 
-1. [ ] First real run for one state (RJ) and validate columns
-2. [ ] Expand to all states; compare regions
+1. [x] First real run for RJ 2019–2023 and validate columns (done 2026-11-30: 44 admissions 60+)
+2. [ ] Expand to all states; compare regions (future work: ~1,600 downloads, ~11 h)
 3. [ ] Rates per 100,000 older adults (IBGE population estimates)
-4. [ ] Include secondary diagnoses (`DIAG_SECUN`) as a sensitivity analysis
-5. [ ] Findings section in the README, with charts, in plain language
+4. [ ] Secondary diagnoses as a sensitivity analysis: use `DIAGSEC1`–`DIAGSEC9`, NOT
+       `DIAG_SECUN` (it holds the placeholder "0000" in every row). Fill rates are low.
+5. [x] Findings section in the README, with charts, in plain language

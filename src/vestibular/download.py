@@ -14,8 +14,14 @@ from vestibular import config
 from vestibular.clean import is_target_diagnosis
 
 
-def download_month(state: str, year: int, month: int) -> pd.DataFrame:
-    """Download one state/month of SIH admissions (file type RD = 'AIH reduzida')."""
+def download_month(
+    state: str, year: int, month: int, columns: list[str] | None = config.SIH_COLUMNS
+) -> pd.DataFrame:
+    """Download one state/month of SIH admissions (file type RD = 'AIH reduzida').
+
+    By default only the columns the pipeline needs; columns=None brings all ~100,
+    which the data-quality check uses to inspect every diagnosis column.
+    """
     # PySUS fetches the file from the DATASUS mirror and returns a DataFrame.
     # If PySUS changes its API, this is the only function to update.
     return pysus.ftp.sih(
@@ -23,7 +29,7 @@ def download_month(state: str, year: int, month: int) -> pd.DataFrame:
         year=year,
         month=month,
         group="RD",
-        columns=config.SIH_COLUMNS,
+        columns=columns,
         as_dataframe=True,
         show_progress=False,
     )
