@@ -24,11 +24,18 @@ def by_year(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def by_diagnosis(df: pd.DataFrame) -> pd.DataFrame:
-    """Which vestibular diagnoses lead to the most admissions?"""
+    """Which vestibular diagnoses lead to the most admissions, and how severe are they?"""
     return (
         df.groupby("diagnosis_group")
-        .agg(admissions=("icd", "size"), mean_stay_days=("length_of_stay", "mean"))
-        .assign(share_pct=lambda t: 100 * t["admissions"] / t["admissions"].sum())
+        .agg(
+            admissions=("icd", "size"),
+            mean_stay_days=("length_of_stay", "mean"),
+            deaths=("died", "sum"),
+        )
+        .assign(
+            share_pct=lambda t: 100 * t["admissions"] / t["admissions"].sum(),
+            death_rate_pct=lambda t: 100 * t["deaths"] / t["admissions"],
+        )
         .sort_values("admissions", ascending=False)
         .round(2)
     )

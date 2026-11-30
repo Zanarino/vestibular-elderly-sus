@@ -17,6 +17,7 @@ dependencies = [
 dev = [
     "pytest>=8",        # automated tests
     "jupyter>=1.0",     # notebooks for exploration
+    "nest_asyncio>=1.6", # lets PySUS run its async downloads inside Jupyter
 ]
 
 [build-system]

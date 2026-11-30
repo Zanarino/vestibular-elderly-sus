@@ -8,6 +8,18 @@ Foi feito por um fisioterapeuta vestibular, então o contexto clínico orienta a
 
 > 🇺🇸 [Read in English](README.md)
 
+## Como ler este projeto
+
+Os notebooks contam a história em ordem; o código em `src/vestibular/` faz o trabalho.
+
+| Etapa | Notebook | O que responde |
+| --- | --- | --- |
+| 0 | [Pergunta e hipóteses](notebooks/00_question_and_hypotheses.ipynb) | Por que o projeto existe, o que esperamos encontrar, recorte, ética |
+| 1 | [Fonte dos dados](notebooks/01_data_source.ipynb) | O que é o SIH/SUS, como obter, que tipo de dado é |
+| 2 | [ETL](notebooks/02_etl.ipynb) | Extrair → transformar → carregar, funil de filtros, qualidade |
+| 3 | [Análise](notebooks/03_analysis.ipynb) | Cada hipótese testada, uma seção para cada |
+| 4 | [Resultados e dataviz](notebooks/04_findings_dataviz.ipynb) | Gráficos finais em linguagem simples |
+
 ## Perguntas
 
 1. Como as internações mudaram ao longo dos anos?

@@ -24,6 +24,9 @@ for international job applications, so:
 - Comments explain *why*, not *what*.
 - Charts: one function per chart in `plots.py`; they receive tables from `analyze.py`
   and never recalculate.
+- Notebooks tell the story in order (`00_question_and_hypotheses` → `01_data_source` → `02_etl`
+  → `03_analysis` → `04_findings_dataviz`), bilingual PT-BR/EN cells. They call `src/vestibular/`
+  and never hold logic that the pipeline needs. Hypotheses in `00` are written before results.
 - New cleaning logic gets a test in `tests/` with a small hand-made DataFrame.
 - Never commit data: `data/raw/` and `data/processed/` are git-ignored.
 - Keep `README.md` and `README.pt-BR.md` in sync when results or usage change.
