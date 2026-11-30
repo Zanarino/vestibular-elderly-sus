@@ -1,8 +1,7 @@
 """
 Project settings in one place.
 
-Change WHAT is analyzed here (states, years, ICD codes, age cut-off)
-without touching the rest of the code.
+states, years, ICD codes, age cut-off.
 """
 
 from pathlib import Path
